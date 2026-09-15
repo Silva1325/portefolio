@@ -19,7 +19,7 @@ export const contactLinks = [
 export const info = {
   lead: "I'm a software engineer living in Porto.",
   paragraphs: [
-    "My background is in computer engineering, driven by the thrill of writing code on a computer and immediately holding it in my hand to use in daily life. That spark led me to build scalable cross-platform mobile apps, explore machine learning model development, and dive into data systems.",
+    "My background is in computer engineering, driven by the thrill of writing code on a computer and immediately holding it in my hand to use in daily life. That spark led me to build scalable cross-platform mobile apps and the microservices behind them, explore machine learning model development, and dive into data systems.",
     "I'm currently sharpening my focus toward cybersecurity, taking my experience with mobile ecosystems and machine learning to build more resilient digital products. Whether designing intuitive scrolling interfaces or securing the architecture behind them, I bring the same care to how software feels, performs, and stays protected.",
   ],
 };
@@ -170,15 +170,23 @@ export const technicalSkills: { category: string; items: string }[] = [
   },
   {
     category: "Frameworks",
-    items: "Flutter, Angular, Android, iOS, Scikit-learn",
+    items: "Flutter, Spring Boot, Quarkus, Angular, Android, iOS, Scikit-learn",
+  },
+  {
+    category: "Backend & Data",
+    items: "Microservices architecture, REST APIs, PostgreSQL, Supabase, Firebase, MongoDB",
   },
   {
     category: "Machine Learning",
     items: "Data preprocessing, feature engineering, classification & regression models, clustering, PCA, NLP",
   },
   {
+    category: "Product Design",
+    items: "User research, wireframing, prototyping in Figma, mobile-first & responsive UI",
+  },
+  {
     category: "Tools",
-    items: "Git, GitLab, CI/CD, Gradle, Xcode, Android Studio, Firebase, Supabase, MongoDB",
+    items: "Git, GitLab, CI/CD, Gradle, Xcode, Android Studio, Figma",
   },
   {
     category: "Idioms",
