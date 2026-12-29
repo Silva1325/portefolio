@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { BookingScene } from "@/components/BookingScene";
 import { CopyEmail } from "@/components/CopyEmail";
+import { DemoVideo } from "@/components/DemoVideo";
 import { withBasePath } from "@/lib/basePath";
 import { building, links, profile } from "@/lib/content";
 
@@ -36,7 +36,12 @@ export default function Home() {
         <section className="reveal">
           <h2 className="text-muted">Building</h2>
           <div className="mt-5">
-            <BookingScene />
+            <DemoVideo
+              webm={withBasePath("/videos/scheduling-platform.webm")}
+              mp4={withBasePath("/videos/scheduling-platform.mp4")}
+              poster={withBasePath("/videos/scheduling-platform-poster.webp")}
+              label="Demo of booking an appointment in the app"
+            />
           </div>
           <div className="mt-2.5 flex justify-between gap-4">
             <h3>{building.title}</h3>
