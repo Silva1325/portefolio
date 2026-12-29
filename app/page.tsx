@@ -34,7 +34,7 @@ export default function Home() {
         </section>
 
         <section className="reveal">
-          <h2 className="text-muted">Building</h2>
+          <h2 className="text-muted">Projects</h2>
           <div className="mt-5">
             <DemoVideo
               webm={withBasePath("/videos/scheduling-platform.webm")}
