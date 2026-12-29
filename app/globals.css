@@ -1,65 +1,243 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors — from Figma "Color" collection */
-  --color-bg-primary: #ffffff;
-  --color-text-primary: #3b3d41;
-  --color-text-secondary: #a0a5ac;
-  --color-text-hover: #6d7176;
-  --color-border-default: #e7e8ea;
-
-  /* Spacing — from Figma "Spacing" collection */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
-  --spacing-3xl: 64px;
-
-  /* Radius */
-  --radius-sm: 6px;
-
-  /* Font families */
-  --font-display: var(--font-space-grotesk), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-
-  /* Type scale — from Figma "Typography" collection */
-  --text-hero: 172px;
-  --text-hero--line-height: 150px;
-  --text-hero--letter-spacing: -3.44px;
-
-  --text-display-lg: 80px;
-  --text-display-lg--line-height: 88px;
-  --text-display-lg--letter-spacing: -1.6px;
-
-  /* Intermediate size added for tablet/mobile page titles and hero name —
-     no token existed between display-lg (80px) and heading-lg (28px) */
-  --text-display-md: 48px;
-  --text-display-md--line-height: 56px;
-  --text-display-md--letter-spacing: -1px;
-
-  --text-heading-lg: 28px;
-  --text-heading-lg--line-height: 36px;
-  --text-heading-lg--letter-spacing: -0.28px;
-
-  --text-heading-md: 20px;
-  --text-heading-md--line-height: 28px;
-  --text-heading-md--letter-spacing: -0.2px;
-
-  --text-body: 16px;
-  --text-body--line-height: 24px;
-
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 20px;
-
-  --text-label: 12px;
-  --text-label--line-height: 14.4px;
-  --text-label--letter-spacing: 1.86px;
+  --color-ground: #121212;
+  --color-ink: #ffffff;
+  --color-soft: #d0d0d0;
+  --color-muted: #8c8c8c;
+  --color-line: #383838;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 body {
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: -0.035em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.page {
+  width: min(354px, 100% - 48px);
+  margin-inline: auto;
+  padding-block: 96px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Crop the portrait to the face at this size. */
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.8);
+  transform-origin: 50% 42%;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #35a06a;
+}
+
+/* Copy button */
+
+.copy {
+  display: inline-grid;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #383838;
+  color: var(--color-soft);
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms, scale 200ms;
+}
+
+.copy:hover {
+  background: #464646;
+  color: var(--color-ink);
+}
+
+.copy:active {
+  scale: 0.97;
+}
+
+.copy > span {
+  grid-area: 1 / 1;
+  transition: opacity 250ms, filter 250ms, translate 250ms;
+}
+
+.copy[data-copied="false"] .copy-done,
+.copy[data-copied="true"] .copy-idle {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.copy[data-copied="false"] .copy-done {
+  translate: 0 6px;
+}
+
+.copy[data-copied="true"] .copy-idle {
+  translate: 0 -6px;
+}
+
+.icon-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  transition: color 200ms;
+}
+
+.icon-link:last-child {
+  margin-right: -8px;
+}
+
+.icon-link:hover {
+  color: var(--color-ink);
+}
+
+/* Booking scene: everything scales with the card through cqw units. */
+
+.scene {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.scene-pole {
+  --step: 36px;
+  position: absolute;
+  inset: 0 0 0 calc(var(--step) * -8);
+  background: repeating-linear-gradient(
+    90deg,
+    #c5352c 0 var(--step),
+    #f3ece1 var(--step) calc(var(--step) * 2),
+    #22457a calc(var(--step) * 2) calc(var(--step) * 3),
+    #f3ece1 calc(var(--step) * 3) calc(var(--step) * 4)
+  );
+  transform: skewX(-32deg) scale(1.6);
+  animation: pole 5s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+/* Travels whole pattern repeats, so it starts and stops on the same frame. */
+@keyframes pole {
+  from {
+    transform: skewX(-32deg) scale(1.6) translateX(calc(var(--step) * -4));
+  }
+}
+
+.scene-window {
+  position: absolute;
+  inset: 12% 12% -4%;
+  display: flex;
+  gap: 2cqw;
+  padding: 3.4cqw 3cqw 0 2.6cqw;
+  border-radius: 6px 6px 0 0;
+  background: #17181b;
+  box-shadow: 0 2cqw 7cqw rgb(0 0 0 / 0.45);
+  font-size: 2.6cqw;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.scene-hours {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  color: #85888f;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-day {
+  flex: 1;
+  display: grid;
+  grid-template: repeat(10, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 0.7cqw 1.4cqw;
+  background: repeating-linear-gradient(#2a2c31 0 1px, transparent 1px 20%);
+}
+
+.scene-booking {
+  padding: 1cqw 1.5cqw;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 1.2cqw;
+  animation: book 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+.scene-booking[data-tone="red"] {
+  background: #c5352c;
+}
+
+.scene-booking[data-tone="blue"] {
+  background: #2f5fa6;
+}
+
+.scene-booking[data-tone="cream"] {
+  background: #f3ece1;
+  color: #17181b;
+}
+
+@keyframes book {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Page load: blocks come into focus one after another. */
+
+.reveal {
+  animation: reveal 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+main > .reveal:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+main > .reveal:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+footer.reveal {
+  animation-delay: 300ms;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+/* Content softens as it leaves the bottom of the viewport. */
+.edge-blur {
+  position: fixed;
+  inset: auto 0 0;
+  height: 72px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(transparent, #000);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

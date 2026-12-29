@@ -1,12 +1,13 @@
-import { SectionLabel } from "@/components/SectionLabel";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex h-full max-w-[953px] flex-col justify-center gap-md px-lg py-2xl md:px-2xl lg:px-3xl lg:py-3xl">
-      <SectionLabel>404</SectionLabel>
-      <h1 className="font-display text-display-md text-text-primary xl:text-display-lg">
-        This page could not be found.
-      </h1>
-    </div>
+    <main className="page">
+      <h1>Page not found</h1>
+      <p className="text-muted">There is nothing at this address.</p>
+      <Link href="/" className="copy mt-8">
+        Go to the homepage
+      </Link>
+    </main>
   );
 }
